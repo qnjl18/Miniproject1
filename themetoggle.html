@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Theme Example</title>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p>This is a sample page where you can switch between light and dark mode.</p>
+  
+  <button id="toggleThemeBtn">Switch to Dark Mode</button>
+
+  <script>
+    let isDark = false;
+    const button = document.getElementById("toggleThemeBtn");
+
+    button.addEventListener("click", () => {
+      document.body.style.backgroundColor = isDark ? "white" : "#222";
+      document.body.style.color = isDark ? "black" : "white";
+      button.textContent = isDark ? "Switch to Dark Mode" : "Switch to Light Mode";
+      isDark = !isDark;
+    });
+  </script>
+</body>
+</html>

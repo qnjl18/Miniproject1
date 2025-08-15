@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Profile Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    input, button {
+      margin: 5px 0;
+      padding: 8px;
+      width: 200px;
+    }
+    #profileOutput {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      max-width: 300px;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Create Your Mini Profile</h2>
+  
+  <input id="name" placeholder="Enter your name" />
+  <input id="age" placeholder="Enter your age" type="number" />
+  <input id="color" placeholder="Favorite color" />
+  <button id="generateBtn">Generate Profile</button>
+
+  <div id="profileOutput"></div>
+
+  <script>
+    const generateBtn = document.getElementById("generateBtn");
+    const nameInput = document.getElementById("name");
+    const ageInput = document.getElementById("age");
+    const colorInput = document.getElementById("color");
+    const profileOutput = document.getElementById("profileOutput");
+
+    generateBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const age = ageInput.value.trim();
+      const color = colorInput.value.trim();
+
+      if (!name || !age || !color) {
+        profileOutput.innerHTML = `<p style="color:red;">Please fill in all fields.</p>`;
+        return;
+      }
+
+      profileOutput.innerHTML = `
+        <h3>${name}</h3>
+        <p>Age: ${age}</p>
+        <p style="color: ${color}">Favorite Color: ${color}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
